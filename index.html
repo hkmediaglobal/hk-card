@@ -5,189 +5,248 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Crescent Estate & Builders — Digital Property Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B1113" />
+  <title>Crescent Estate &amp; Builders — Digital Property Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --burgundy: #5A0B1C;
-      --burgundy-dark: #36050F;
+      --burgundy-deep: #34050E;
       --gold: #C9A227;
-      --gold-soft: #F5E6B3;
-      --surface: #FAF7F5;
+      --gold-light: #F4E4AE;
+      --bg: #F5F0EE;
       --card: #FFFFFF;
-      --text: #1A1214;
-      --muted: #68585B;
-      --line: #ECE3E5;
+      --ink: #191214;
+      --muted: #67585B;
+      --line: #EAE0E2;
       --wa: #16A34A;
-      --wa-dark: #12803A;
+      --wa-dark: #12823B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      background: #120B0D;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0D0809;
-      color: var(--text);
       display: flex;
       justify-content: center;
-      min-height: 100vh;
-      padding: 14px 10px 40px;
+      min-height: 100dvh;
     }
 
-    .app {
+    .card {
       width: 100%;
       max-width: 430px;
-      background: var(--surface);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-      border: 1px solid rgba(201,162,39,0.28);
+      background: var(--bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .top-strip {
+    @media (min-width: 520px) {
+      body { padding: 20px 14px 44px; }
+      .card {
+        min-height: auto;
+        border-radius: 26px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+        border: 1px solid rgba(201,162,39,0.28);
+      }
+    }
+
+    .strip {
       background: #1B1113;
-      color: var(--gold-soft);
+      color: var(--gold-light);
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.85px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       text-align: center;
-      padding: 10px 14px;
+      padding: 11px 16px;
       line-height: 1.4;
     }
 
     .hero {
-      background: radial-gradient(circle at top, #7A1329 0%, var(--burgundy) 58%, var(--burgundy-dark) 100%);
-      color: #FFF;
-      padding: 26px 20px 24px;
+      background: radial-gradient(circle at 50% 0%, #7C132A 0%, var(--burgundy) 58%, var(--burgundy-deep) 100%);
+      color: #FFFFFF;
+      padding: 28px 20px 26px;
       text-align: center;
     }
-    .monogram {
-      width: 70px;
-      height: 70px;
-      margin: 0 auto 12px;
+
+    .seal {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
       border-radius: 50%;
       border: 2.5px solid var(--gold);
-      background: rgba(255,255,255,0.07);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
       font-size: 23px;
       font-weight: 800;
-      color: var(--gold-soft);
+      letter-spacing: 0.5px;
+      color: var(--gold-light);
     }
+
     .badges {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
-    .b-gold {
-      padding: 5px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(201,162,39,0.7);
-      background: rgba(201,162,39,0.16);
-      color: var(--gold-soft);
+
+    .badge-gold {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.7px;
-    }
-    .b-dark {
-      padding: 4px 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(201,162,39,0.16);
+      border: 1px solid rgba(201,162,39,0.72);
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(0,0,0,0.32);
-      color: #EADFE1;
+    }
+
+    .badge-sub {
       font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #EBDCDF;
+      background: rgba(0,0,0,0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
-    .hero h1 { font-size: 23px; font-weight: 800; margin-bottom: 5px; }
-    .hero p { font-size: 12.5px; color: rgba(255,255,255,0.84); }
 
-    /* Seamless stack — zero white/grey gaps */
-    .stack {
-      display: flex;
-      flex-direction: column;
-      background: var(--line);
-      gap: 1px;
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
-    .block {
+
+    .hero p {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .body-stack {
       background: var(--card);
-      padding: 16px;
+      flex: 1;
     }
-    .head {
+
+    .sec {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 11px;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .title {
-      font-size: 11.5px;
+
+    .sec-title {
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.85px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--burgundy);
     }
-    .meta { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
-    .advisors {
+    .sec-note {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .desk-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 10px;
     }
-    .advisor {
+
+    .desk-card {
+      text-align: left;
+      background: #FFFFFF;
       border: 1.5px solid var(--line);
-      border-radius: 13px;
-      padding: 11px;
+      border-radius: 14px;
+      padding: 12px;
       cursor: pointer;
-      background: #FFF;
+      font-family: inherit;
     }
-    .advisor.active {
-      border-color: var(--burgundy);
-      background: #FDF7F8;
-    }
-    .advisor strong { display: block; font-size: 13px; margin-bottom: 2px; }
-    .advisor span { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
 
-    .row-2 {
+    .desk-card.active {
+      border-color: var(--burgundy);
+      background: #FCF7F8;
+    }
+
+    .desk-card strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .desk-card span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .cta-main {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 10px;
+      margin-bottom: 9px;
     }
-    .row-3 {
+
+    .cta-sub {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 8px;
     }
+
     .btn {
       border: none;
       border-radius: 12px;
       padding: 12px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-decoration: none;
-      font-family: inherit;
     }
+
     .btn-wa { background: var(--wa); color: #FFF; }
     .btn-wa:hover { background: var(--wa-dark); }
     .btn-burgundy { background: var(--burgundy); color: #FFF; }
-    .btn-ghost {
+    .btn-light {
       background: #FFF;
-      color: var(--burgundy);
+      color: var(--ink);
       border: 1.5px solid var(--line);
       font-size: 11.5px;
-      padding: 9px 6px;
-      border-radius: 10px;
+      padding: 10px 6px;
+      border-radius: 11px;
     }
-    .btn-line {
+    .btn-outline {
       background: #FFF;
       color: var(--burgundy);
       border: 1.5px solid var(--burgundy);
@@ -196,348 +255,379 @@
       border-radius: 11px;
     }
 
-    .listings { display: flex; flex-direction: column; gap: 9px; }
-    .listing {
+    .listings { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      text-align: left;
+      width: 100%;
+      background: #FFF;
       border: 1.5px solid var(--line);
       border-radius: 14px;
-      padding: 13px;
+      padding: 13px 14px;
       cursor: pointer;
-      background: #FFF;
+      font-family: inherit;
     }
-    .listing.active {
+    .item.active {
       border-color: var(--burgundy);
-      background: #FDF7F8;
+      background: #FCF7F8;
     }
-    .l-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
-    .l-title { font-size: 14px; font-weight: 700; }
-    .l-tag {
-      background: #F4E6E9;
-      color: var(--burgundy);
+    .item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .item-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .tag {
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
+      color: var(--burgundy);
+      background: #F4E6E9;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .l-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
-    .l-bot { display: flex; justify-content: space-between; align-items: center; }
-    .l-price { font-size: 14.5px; font-weight: 800; color: var(--burgundy); }
-    .l-go { font-size: 11.5px; font-weight: 700; color: #9A7712; }
+    .item-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+    .item-bot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 14.5px; font-weight: 800; color: var(--burgundy); }
+    .calc-link { font-size: 11.5px; font-weight: 700; color: #9A7612; }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .pill {
-      border: 1.5px solid var(--line);
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .chip {
       background: #FFF;
-      color: var(--text);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: inherit;
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 9px;
       cursor: pointer;
     }
-    .pill.active { background: var(--burgundy); color: #FFF; border-color: var(--burgundy); }
+    .chip.active { background: var(--burgundy); color: #FFF; border-color: var(--burgundy); }
 
-    .s-row { margin-bottom: 12px; }
-    .s-lbl { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .s-lbl span:last-child { color: var(--burgundy); }
+    .field { margin-bottom: 12px; }
+    .field-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .field-top span:last-child { color: var(--burgundy); }
     input[type="range"] { width: 100%; accent-color: var(--burgundy); cursor: pointer; }
 
-    .calc-box {
-      background: linear-gradient(150deg, #690E22, var(--burgundy-dark));
+    .summary {
+      background: linear-gradient(155deg, #6A0E22, var(--burgundy-deep));
       color: #FFF;
       border-radius: 16px;
-      padding: 16px;
+      padding: 17px 15px;
       text-align: center;
       margin: 12px 0;
     }
-    .calc-cap { font-size: 10px; font-weight: 700; letter-spacing: 0.85px; color: var(--gold-soft); text-transform: uppercase; }
-    .calc-emi { font-size: 26px; font-weight: 800; margin: 5px 0 10px; }
-    .track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); width: 20%; }
+    .summary small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .emi { font-size: 27px; font-weight: 800; margin: 6px 0 11px; letter-spacing: -0.4px; }
+    .meter { height: 8px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); width: 20%; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
-    .split div { background: rgba(255,255,255,0.09); border-radius: 11px; padding: 9px 10px; }
-    .split small { display: block; font-size: 10.5px; color: rgba(255,255,255,0.75); }
-    .split strong { font-size: 12.5px; }
+    .split div { background: rgba(255,255,255,0.09); border-radius: 11px; padding: 9px 11px; }
+    .split span { display: block; font-size: 10.5px; color: rgba(255,255,255,0.78); }
+    .split strong { font-size: 12.5px; font-weight: 700; }
 
-    .office-card {
+    .office {
       border: 1.5px solid var(--line);
       border-radius: 13px;
-      padding: 12px;
+      padding: 13px;
       background: #FCF9F8;
     }
-    .office-card p { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+    .office p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
 
     .inp {
       width: 100%;
       border: 1.5px solid var(--line);
       border-radius: 11px;
       padding: 11px 12px;
-      font-size: 13px;
       font-family: inherit;
-      margin-bottom: 8px;
-      color: var(--text);
+      font-size: 13px;
+      color: var(--ink);
       background: #FFF;
+      margin-bottom: 8px;
     }
     .inp:focus { outline: none; border-color: var(--burgundy); }
 
     .foot {
       text-align: center;
-      padding: 15px;
-      font-size: 11px;
+      padding: 16px;
+      font-size: 11.5px;
       color: var(--muted);
-      background: var(--surface);
+      background: var(--bg);
     }
     .foot strong { color: var(--burgundy); }
 
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .backdrop.show { display: flex; }
-    .modal {
+    .backdrop.open { display: flex; }
+    .sheet {
       width: 100%; max-width: 380px; background: #FFF; border-radius: 18px; padding: 18px;
     }
-    .modal h3 { font-size: 16px; color: var(--burgundy); margin-bottom: 6px; }
-    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-    .sheet {
-      background: #FDF7F8; border: 1px solid var(--line); border-radius: 11px;
-      padding: 11px; font-size: 12px; line-height: 1.65; margin-bottom: 12px;
+    .sheet h3 { font-size: 16px; color: var(--burgundy); margin-bottom: 6px; }
+    .sheet p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+    .sheet-box {
+      background: #FCF7F8; border: 1px solid var(--line); border-radius: 11px;
+      padding: 11px; font-size: 12px; line-height: 1.7; margin-bottom: 12px;
     }
+
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #1A1214; color: #FFF; padding: 9px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; display: none; z-index: 100;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #191214; color: #FFF; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; display: none; z-index: 60;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top-strip">Interactive Sample Card • Custom Branded For Your Agency</div>
+  <div class="card">
+    <div class="strip">Interactive Sample Card • Custom Branded For Your Agency</div>
 
-    <div class="hero">
-      <div class="monogram">CE</div>
+    <header class="hero">
+      <div class="seal">CE</div>
       <div class="badges">
-        <span class="b-gold">✓ VERIFIED REAL ESTATE DESK</span>
-        <span class="b-dark">NOC / SBCA VERIFIED</span>
+        <span class="badge-gold">✓ Verified Real Estate Desk</span>
+        <span class="badge-sub">NOC / SBCA Verified</span>
       </div>
       <h1>Crescent Estate &amp; Builders</h1>
       <p>DHA • Clifton • Bahria Town • Karachi</p>
-    </div>
+    </header>
 
-    <div class="stack">
-      <div class="block">
-        <div class="head">
-          <span class="title">Active Sales Desk</span>
-          <span class="meta" id="activePhone">+92 313 2532407</span>
+    <main class="body-stack">
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-title">Active Sales Desk</span>
+          <span class="sec-note" id="deskPhone">+92 313 2532407</span>
         </div>
-        <div class="advisors">
-          <div class="advisor active" onclick="pickAdvisor(0, this)">
+        <div class="desk-grid">
+          <button type="button" class="desk-card active" onclick="setDesk(0, this)">
             <strong>Bilal Siddiqui</strong>
             <span>Senior Advisor • DHA/Clifton</span>
-          </div>
-          <div class="advisor" onclick="pickAdvisor(1, this)">
+          </button>
+          <button type="button" class="desk-card" onclick="setDesk(1, this)">
             <strong>Sana Tariq</strong>
             <span>Project Desk • Bahria/Gulshan</span>
-          </div>
+          </button>
         </div>
-      </div>
+      </section>
 
-      <div class="block">
-        <div class="row-2">
-          <button class="btn btn-wa" onclick="waMsg('Assalam-o-Alaikum! I want details from your Digital Property Card.')">WhatsApp</button>
-          <a class="btn btn-burgundy" id="callLink" href="tel:+923132532407">Call Now</a>
+      <section class="sec">
+        <div class="cta-main">
+          <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! I would like details from your Digital Property Card.')">WhatsApp</button>
+          <a class="btn btn-burgundy" id="callBtn" href="tel:+923132532407">Call Now</a>
         </div>
-        <div class="row-3">
-          <button class="btn btn-ghost" onclick="copyUrl()">Copy Link</button>
-          <button class="btn btn-ghost" onclick="saveContact()">Save Contact</button>
-          <button class="btn btn-ghost" onclick="showModal('brochureModal')">Brochure</button>
+        <div class="cta-sub">
+          <button type="button" class="btn btn-light" onclick="copyLink()">Copy Link</button>
+          <button type="button" class="btn btn-light" onclick="saveVcf()">Save Contact</button>
+          <button type="button" class="btn btn-light" onclick="openModal()">Brochure</button>
         </div>
-      </div>
+      </section>
 
-      <div class="block">
-        <div class="head">
-          <span class="title">Featured Listings</span>
-          <span class="meta">Tap to calculate</span>
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-title">Featured Listings</span>
+          <span class="sec-note">Tap to calculate</span>
         </div>
         <div class="listings">
-          <div class="listing active" onclick="pickListing(45000000, '3-Bed Sea-Facing Apartment (DHA Ph-8)', 'DHA Ph-8', this)">
-            <div class="l-top"><span class="l-title">3-Bed Sea-Facing Apartment</span><span class="l-tag">DHA Ph-8</span></div>
-            <div class="l-sub">2,400 Sq Ft • Ready / Easy Installments</div>
-            <div class="l-bot"><span class="l-price">PKR 4.50 Crore</span><span class="l-go">Calculate →</span></div>
-          </div>
-          <div class="listing" onclick="pickListing(18500000, '250 Sq Yds Residential Plot (Bahria Town)', 'Bahria Town', this)">
-            <div class="l-top"><span class="l-title">250 Sq Yds Residential Plot</span><span class="l-tag">Bahria Town</span></div>
-            <div class="l-sub">Prime Precinct • Possession Available</div>
-            <div class="l-bot"><span class="l-price">PKR 1.85 Crore</span><span class="l-go">Calculate →</span></div>
-          </div>
-          <div class="listing" onclick="pickListing(32000000, 'Commercial Corner Showroom (Gulshan)', 'Gulshan', this)">
-            <div class="l-top"><span class="l-title">Commercial Corner Showroom</span><span class="l-tag">Gulshan</span></div>
-            <div class="l-sub">Main Road Front • High Rental Yield</div>
-            <div class="l-bot"><span class="l-price">PKR 3.20 Crore</span><span class="l-go">Calculate →</span></div>
-          </div>
+          <button type="button" class="item active" onclick="pickItem(45000000, '3-Bed Sea-Facing Apartment (DHA Ph-8)', 'DHA Ph-8', this)">
+            <div class="item-top"><span class="item-title">3-Bed Sea-Facing Apartment</span><span class="tag">DHA Ph-8</span></div>
+            <div class="item-meta">2,400 Sq Ft • Ready / Easy Installments</div>
+            <div class="item-bot"><span class="price">PKR 4.50 Crore</span><span class="calc-link">Calculate →</span></div>
+          </button>
+          <button type="button" class="item" onclick="pickItem(18500000, '250 Sq Yds Residential Plot (Bahria Town)', 'Bahria Town', this)">
+            <div class="item-top"><span class="item-title">250 Sq Yds Residential Plot</span><span class="tag">Bahria Town</span></div>
+            <div class="item-meta">Prime Precinct • Possession Available</div>
+            <div class="item-bot"><span class="price">PKR 1.85 Crore</span><span class="calc-link">Calculate →</span></div>
+          </button>
+          <button type="button" class="item" onclick="pickItem(32000000, 'Commercial Corner Showroom (Gulshan)', 'Gulshan', this)">
+            <div class="item-top"><span class="item-title">Commercial Corner Showroom</span><span class="tag">Gulshan</span></div>
+            <div class="item-meta">Main Road Front • High Rental Yield</div>
+            <div class="item-bot"><span class="price">PKR 3.20 Crore</span><span class="calc-link">Calculate →</span></div>
+          </button>
         </div>
-      </div>
+      </section>
 
-      <div class="block" id="calcBlock">
-        <div class="head">
-          <span class="title">Smart Installment Calculator</span>
-          <span class="meta" id="calcTag">DHA Ph-8</span>
-        </div>
-
-        <div class="pills">
-          <button class="pill" onclick="setPrice(5000000, this)">50 Lakh</button>
-          <button class="pill" onclick="setPrice(10000000, this)">1 Cr</button>
-          <button class="pill" onclick="setPrice(20000000, this)">2 Cr</button>
-          <button class="pill active" onclick="setPrice(45000000, this)">4.5 Cr</button>
+      <section class="sec" id="calcSec">
+        <div class="sec-head">
+          <span class="sec-title">Smart Installment Calculator</span>
+          <span class="sec-note" id="calcArea">DHA Ph-8</span>
         </div>
 
-        <div class="s-row">
-          <div class="s-lbl"><span>Property Price</span><span id="priceText">PKR 45,000,000</span></div>
-          <input type="range" id="priceRange" min="5000000" max="100000000" step="500000" value="45000000" oninput="calc()" />
+        <div class="chips">
+          <button type="button" class="chip" onclick="setPrice(5000000, this)">50 Lakh</button>
+          <button type="button" class="chip" onclick="setPrice(10000000, this)">1 Cr</button>
+          <button type="button" class="chip" onclick="setPrice(20000000, this)">2 Cr</button>
+          <button type="button" class="chip active" onclick="setPrice(45000000, this)">4.5 Cr</button>
         </div>
 
-        <div class="s-row">
-          <div class="s-lbl"><span>Down Payment</span><span id="downText">20%</span></div>
-          <input type="range" id="downRange" min="10" max="50" step="5" value="20" oninput="calc()" />
+        <div class="field">
+          <div class="field-top"><span>Property Price</span><span id="pLabel">PKR 45,000,000</span></div>
+          <input type="range" id="pRange" min="5000000" max="100000000" step="500000" value="45000000" oninput="runCalc()" />
         </div>
 
-        <div class="s-lbl"><span>Plan Duration</span><span id="durText">36 Months</span></div>
-        <div class="pills">
-          <button class="pill" onclick="setDur(12, this)">12 mo</button>
-          <button class="pill" onclick="setDur(24, this)">24 mo</button>
-          <button class="pill active" onclick="setDur(36, this)">36 mo</button>
-          <button class="pill" onclick="setDur(48, this)">48 mo</button>
-          <button class="pill" onclick="setDur(60, this)">60 mo</button>
+        <div class="field">
+          <div class="field-top"><span>Down Payment</span><span id="dLabel">20%</span></div>
+          <input type="range" id="dRange" min="10" max="50" step="5" value="20" oninput="runCalc()" />
         </div>
 
-        <div class="calc-box">
-          <div class="calc-cap">Estimated Monthly Installment</div>
-          <div class="calc-emi" id="emiVal">PKR 1,000,000</div>
-          <div class="track"><div class="fill" id="barFill"></div></div>
+        <div class="field-top"><span>Plan Duration</span><span id="mLabel">36 Months</span></div>
+        <div class="chips">
+          <button type="button" class="chip" onclick="setMonths(12, this)">12 mo</button>
+          <button type="button" class="chip" onclick="setMonths(24, this)">24 mo</button>
+          <button type="button" class="chip active" onclick="setMonths(36, this)">36 mo</button>
+          <button type="button" class="chip" onclick="setMonths(48, this)">48 mo</button>
+          <button type="button" class="chip" onclick="setMonths(60, this)">60 mo</button>
+        </div>
+
+        <div class="summary">
+          <small>Estimated Monthly Installment</small>
+          <div class="emi" id="emiOut">PKR 1,000,000</div>
+          <div class="meter"><i id="meterBar"></i></div>
           <div class="split">
-            <div><small>● Down Payment</small><strong id="downVal">PKR 9,000,000</strong></div>
-            <div><small>● Balance</small><strong id="balVal">PKR 36,000,000</strong></div>
+            <div><span>● Down Payment</span><strong id="downOut">PKR 9,000,000</strong></div>
+            <div><span>● Balance</span><strong id="balOut">PKR 36,000,000</strong></div>
           </div>
         </div>
 
-        <button class="btn btn-wa" style="width:100%;" onclick="bookVisit()">Book Private Site Visit on WhatsApp</button>
-      </div>
+        <button type="button" class="btn btn-wa" style="width:100%;" onclick="bookVisit()">Book Private Site Visit on WhatsApp</button>
+      </section>
 
-      <div class="block">
-        <div class="head">
-          <span class="title">Office Pin &amp; Brochure</span>
-          <span class="meta">Clifton / DHA</span>
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-title">Office Pin &amp; Brochure</span>
+          <span class="sec-note">Clifton / DHA</span>
         </div>
-        <div class="office-card">
+        <div class="office">
           <p>Block 4, Clifton Main Boulevard, Karachi • SBCA &amp; NOC documentation available on request.</p>
-          <div class="row-2">
-            <a class="btn btn-line" href="https://maps.google.com/?q=Clifton+Block+4+Karachi" target="_blank">Open Google Maps</a>
-            <button class="btn btn-line" onclick="showModal('brochureModal')">Preview Brochure</button>
+          <div class="cta-main" style="margin-bottom:0;">
+            <a class="btn btn-outline" href="https://maps.google.com/?q=Clifton+Block+4+Karachi" target="_blank" rel="noopener">Open Google Maps</a>
+            <button type="button" class="btn btn-outline" onclick="openModal()">Preview Brochure</button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="block">
-        <div class="head">
-          <span class="title">Request Instant Callback</span>
-          <span class="meta">WhatsApp Desk</span>
+      <section class="sec">
+        <div class="sec-head">
+          <span class="sec-title">Request Instant Callback</span>
+          <span class="sec-note">WhatsApp Desk</span>
         </div>
         <input class="inp" id="cbName" type="text" placeholder="Your Full Name" />
         <input class="inp" id="cbPhone" type="tel" placeholder="Phone / WhatsApp (e.g. 0300-xxxxxxx)" />
-        <button class="btn btn-burgundy" style="width:100%;" onclick="sendCb()">Send Callback Request on WhatsApp</button>
-      </div>
-    </div>
+        <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="sendCallback()">Send Callback Request on WhatsApp</button>
+      </section>
+    </main>
 
-    <div class="foot">Powered by <strong>HK Media</strong> • Digital Property Cards &amp; Lead Systems</div>
+    <footer class="foot">Powered by <strong>HK Media</strong> • Digital Property Cards &amp; Lead Systems</footer>
   </div>
 
-  <div class="backdrop" id="brochureModal" onclick="if(event.target===this)hideModal('brochureModal')">
-    <div class="modal">
+  <div class="backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="sheet">
       <h3>Project Brochure &amp; Floor Plans</h3>
       <p>Crescent Estate &amp; Builders — Verified Karachi Inventory (2026):</p>
-      <div class="sheet">
+      <div class="sheet-box">
         • <strong>DHA Ph-8:</strong> 3-Bed Sea-Facing (2,400 Sq Ft) — PKR 4.50 Cr<br>
         • <strong>Bahria Town:</strong> 250 Sq Yds Plot — PKR 1.85 Cr<br>
         • <strong>Gulshan:</strong> Commercial Corner Showroom — PKR 3.20 Cr
       </div>
-      <div class="row-2">
-        <button class="btn btn-wa" onclick="waMsg('Assalam-o-Alaikum! Please send the PDF brochure & floor plans.')">Get PDF on WhatsApp</button>
-        <button class="btn btn-line" onclick="hideModal('brochureModal')">Close</button>
+      <div class="cta-main" style="margin-bottom:0;">
+        <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! Please send the PDF brochure & floor plans.')">Get PDF on WhatsApp</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Close</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Copied!</div>
+  <div class="toast" id="toast">Copied</div>
 
   <script>
-    const phone = "923132532407";
-    let prop = "3-Bed Sea-Facing Apartment (DHA Ph-8)";
-    let dur = 36;
-    const fmt = n => "PKR " + Math.round(n).toLocaleString("en-PK");
+    const WA_PHONE = "923132532407";
+    let activeTitle = "3-Bed Sea-Facing Apartment (DHA Ph-8)";
+    let months = 36;
+    const pkr = n => "PKR " + Math.round(n).toLocaleString("en-PK");
 
-    function pickAdvisor(i, el) {
-      document.querySelectorAll(".advisor").forEach(a => a.classList.remove("active"));
+    function setDesk(i, el) {
+      document.querySelectorAll(".desk-card").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
     }
-    function pickListing(price, title, tag, el) {
-      prop = title;
-      document.querySelectorAll(".listing").forEach(l => l.classList.remove("active"));
+
+    function pickItem(price, title, area, el) {
+      activeTitle = title;
+      document.querySelectorAll(".item").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("calcTag").textContent = tag;
-      document.getElementById("priceRange").value = price;
-      calc();
-      document.getElementById("calcBlock").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("calcArea").textContent = area;
+      document.getElementById("pRange").value = price;
+      runCalc();
+      document.getElementById("calcSec").scrollIntoView({ behavior: "smooth" });
     }
-    function setPrice(v, el) {
-      el.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+
+    function setPrice(val, el) {
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("priceRange").value = v;
-      calc();
+      document.getElementById("pRange").value = val;
+      runCalc();
     }
-    function setDur(m, el) {
-      dur = m;
-      el.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+
+    function setMonths(m, el) {
+      months = m;
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      document.getElementById("durText").textContent = m + " Months";
-      calc();
+      document.getElementById("mLabel").textContent = m + " Months";
+      runCalc();
     }
-    function calc() {
-      const p = Number(document.getElementById("priceRange").value);
-      const d = Number(document.getElementById("downRange").value);
-      const downAmt = p * (d / 100);
-      const bal = p - downAmt;
-      document.getElementById("priceText").textContent = fmt(p);
-      document.getElementById("downText").textContent = d + "%";
-      document.getElementById("downVal").textContent = fmt(downAmt);
-      document.getElementById("balVal").textContent = fmt(bal);
-      document.getElementById("emiVal").textContent = fmt(bal / dur);
-      document.getElementById("barFill").style.width = d + "%";
+
+    function runCalc() {
+      const price = Number(document.getElementById("pRange").value);
+      const pct = Number(document.getElementById("dRange").value);
+      const down = price * (pct / 100);
+      const bal = price - down;
+      document.getElementById("pLabel").textContent = pkr(price);
+      document.getElementById("dLabel").textContent = pct + "%";
+      document.getElementById("downOut").textContent = pkr(down);
+      document.getElementById("balOut").textContent = pkr(bal);
+      document.getElementById("emiOut").textContent = pkr(bal / months);
+      document.getElementById("meterBar").style.width = pct + "%";
     }
-    function waMsg(t) { window.open(`https://wa.me/${phone}?text=${encodeURIComponent(t)}`, "_blank"); }
+
+    function wa(msg) {
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
     function bookVisit() {
-      waMsg(`Site Visit Request:\nProperty: ${prop}\nPrice: ${priceText.textContent}\nDown: ${downVal.textContent}\nPlan: ${dur} mo (${emiVal.textContent}/mo)`);
+      wa(`Site Visit Request:\nProperty: ${activeTitle}\nPrice: ${pLabel.textContent}\nDown: ${downOut.textContent}\nPlan: ${months} mo (${emiOut.textContent}/mo)`);
     }
-    function sendCb() {
-      waMsg(`Callback Request:\nName: ${cbName.value || "Client"}\nPhone: ${cbPhone.value || "N/A"}\nProperty: ${prop}`);
+
+    function sendCallback() {
+      const n = document.getElementById("cbName").value.trim() || "Client";
+      const p = document.getElementById("cbPhone").value.trim() || "N/A";
+      wa(`Callback Request:\nName: ${n}\nPhone: ${p}\nProperty: ${activeTitle}`);
     }
-    function copyUrl() { navigator.clipboard.writeText(location.href).then(() => toast("Link copied!")); }
-    function saveContact() {
+
+    function copyLink() {
+      navigator.clipboard.writeText(location.href).then(() => toast("Link copied"));
+    }
+
+    function saveVcf() {
       const vcf = "BEGIN:VCARD\nVERSION:3.0\nFN:Crescent Estate & Builders\nTEL:+923132532407\nEND:VCARD";
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
       a.download = "Crescent_Estate.vcf";
       a.click();
-      toast("Contact saved!");
+      toast("Contact saved");
     }
-    function showModal(id) { document.getElementById(id).classList.add("show"); }
-    function hideModal(id) { document.getElementById(id).classList.remove("show"); }
-    function toast(t) {
+
+    function openModal() { document.getElementById("modal").classList.add("open"); }
+    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = t; el.classList.add("show");
+      el.textContent = msg;
+      el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 1800);
     }
-    calc();
+
+    runCalc();
   </script>
 </body>
 </html></pre>
