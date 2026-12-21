@@ -6,32 +6,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1B1113" />
-  <title>Crescent Estate &amp; Builders — Digital Property Card</title>
+  <meta name="theme-color" content="#0B0708" />
+  <title>HK Media — Digital Property Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --burgundy: #5A0B1C;
-      --burgundy-deep: #34050E;
-      --gold: #C9A227;
-      --gold-light: #F4E4AE;
-      --bg: #F5F0EE;
-      --card: #FFFFFF;
-      --ink: #191214;
-      --muted: #67585B;
-      --line: #EAE0E2;
-      --wa: #16A34A;
-      --wa-dark: #12823B;
+      --bg: #0B0708;
+      --surface: #140D10;
+      --card: #1C1216;
+      --card-2: #24161C;
+      --burgundy: #6A0F23;
+      --burgundy-bright: #8C1731;
+      --gold: #D4AF37;
+      --gold-soft: #F3DF9A;
+      --ink: #F8F3F4;
+      --muted: #B9A7AC;
+      --line: rgba(212, 175, 55, 0.22);
+      --line-strong: rgba(212, 175, 55, 0.55);
+      --wa: #18A957;
+      --wa-dark: #128543;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      background: #120B0D;
+      background: var(--bg);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -41,178 +44,169 @@
       min-height: 100dvh;
     }
 
-    .card {
+    .app {
       width: 100%;
       max-width: 430px;
-      background: var(--bg);
+      background: var(--surface);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
 
     @media (min-width: 520px) {
       body { padding: 20px 14px 44px; }
-      .card {
+      .app {
         min-height: auto;
         border-radius: 26px;
         overflow: hidden;
-        box-shadow: 0 24px 64px rgba(0,0,0,0.55);
-        border: 1px solid rgba(201,162,39,0.28);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
       }
     }
 
-    .strip {
-      background: #1B1113;
-      color: var(--gold-light);
+    .offer-bar {
+      background: linear-gradient(90deg, #2A0911, #4A0D1C, #2A0911);
+      color: var(--gold-soft);
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
       text-align: center;
-      padding: 11px 16px;
-      line-height: 1.4;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
     }
 
     .hero {
-      background: radial-gradient(circle at 50% 0%, #7C132A 0%, var(--burgundy) 58%, var(--burgundy-deep) 100%);
-      color: #FFFFFF;
-      padding: 28px 20px 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(140, 23, 49, 0.65) 0%, rgba(106, 15, 35, 0.35) 50%, rgba(20, 13, 16, 0.98) 100%);
+      padding: 28px 20px 24px;
       text-align: center;
+      border-bottom: 1px solid var(--line);
     }
 
     .seal {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       margin: 0 auto 14px;
       border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      background: rgba(255,255,255,0.06);
+      border: 2px solid var(--gold);
+      background: rgba(106, 15, 35, 0.45);
       display: grid;
       place-items: center;
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.08);
     }
 
     .badges {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 13px;
     }
 
     .badge-gold {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: var(--gold-light);
-      background: rgba(201,162,39,0.16);
-      border: 1px solid rgba(201,162,39,0.72);
-      padding: 5px 14px;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--line-strong);
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
-    .badge-sub {
+    .badge-dark {
       font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: #EBDCDF;
-      background: rgba(0,0,0,0.32);
-      padding: 4px 12px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
     .hero h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      line-height: 1.2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #FFFFFF;
       margin-bottom: 6px;
     }
 
     .hero p {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: rgba(255,255,255,0.86);
-    }
-
-    .body-stack {
-      background: var(--card);
-      flex: 1;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
     }
 
     .sec {
-      padding: 18px 16px;
+      padding: 16px;
       border-bottom: 1px solid var(--line);
+      background: var(--surface);
     }
 
     .sec-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .sec-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--burgundy);
+      color: var(--gold);
     }
 
     .sec-note {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .desk-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .desk-card {
       text-align: left;
-      background: #FFFFFF;
-      border: 1.5px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px 12px;
       cursor: pointer;
       font-family: inherit;
+      color: var(--ink);
     }
 
     .desk-card.active {
-      border-color: var(--burgundy);
-      background: #FCF7F8;
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(106, 15, 35, 0.55), var(--card-2));
     }
 
-    .desk-card strong {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .desk-card span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .desk-card strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .desk-card span { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
 
     .cta-main {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 9px;
+      gap: 9px;
+      margin-bottom: 8px;
     }
 
     .cta-sub {
@@ -226,7 +220,7 @@
       border-radius: 12px;
       padding: 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -235,62 +229,68 @@
       justify-content: center;
     }
 
-    .btn-wa { background: var(--wa); color: #FFF; }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
     .btn-wa:hover { background: var(--wa-dark); }
-    .btn-burgundy { background: var(--burgundy); color: #FFF; }
-    .btn-light {
-      background: #FFF;
-      color: var(--ink);
-      border: 1.5px solid var(--line);
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      border: 1px solid var(--line-strong);
+    }
+    .btn-dark {
+      background: var(--card);
+      color: var(--gold-soft);
+      border: 1px solid var(--line);
       font-size: 11.5px;
       padding: 10px 6px;
       border-radius: 11px;
     }
-    .btn-outline {
-      background: #FFF;
-      color: var(--burgundy);
-      border: 1.5px solid var(--burgundy);
+    .btn-gold-line {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid var(--line-strong);
       font-size: 12px;
       padding: 10px;
       border-radius: 11px;
     }
 
-    .listings { display: flex; flex-direction: column; gap: 10px; }
+    .listings { display: flex; flex-direction: column; gap: 9px; }
     .item {
       text-align: left;
       width: 100%;
-      background: #FFF;
-      border: 1.5px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 13px;
       cursor: pointer;
       font-family: inherit;
+      color: var(--ink);
     }
     .item.active {
-      border-color: var(--burgundy);
-      background: #FCF7F8;
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(106, 15, 35, 0.45), var(--card-2));
     }
-    .item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .item-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .item-title { font-size: 13.5px; font-weight: 700; }
     .tag {
       font-size: 10px;
       font-weight: 700;
-      color: var(--burgundy);
-      background: #F4E6E9;
-      padding: 3px 9px;
+      color: var(--gold-soft);
+      background: rgba(106, 15, 35, 0.7);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .item-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
     .item-bot { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 14.5px; font-weight: 800; color: var(--burgundy); }
-    .calc-link { font-size: 11.5px; font-weight: 700; color: #9A7612; }
+    .price { font-size: 14px; font-weight: 800; color: var(--gold-soft); }
+    .calc-link { font-size: 11.5px; font-weight: 700; color: var(--gold); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .chip {
-      background: #FFF;
+      background: var(--card);
       color: var(--ink);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 9px;
       padding: 6px 11px;
       font-family: inherit;
@@ -298,18 +298,22 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chip.active { background: var(--burgundy); color: #FFF; border-color: var(--burgundy); }
+    .chip.active {
+      background: var(--burgundy);
+      color: var(--gold-soft);
+      border-color: var(--gold);
+    }
 
     .field { margin-bottom: 12px; }
     .field-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-    .field-top span:last-child { color: var(--burgundy); }
-    input[type="range"] { width: 100%; accent-color: var(--burgundy); cursor: pointer; }
+    .field-top span:last-child { color: var(--gold-soft); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
     .summary {
-      background: linear-gradient(155deg, #6A0E22, var(--burgundy-deep));
-      color: #FFF;
+      background: linear-gradient(155deg, #4B0A19, #1D0A10);
+      border: 1px solid var(--line-strong);
       border-radius: 16px;
-      padding: 17px 15px;
+      padding: 16px 14px;
       text-align: center;
       margin: 12px 0;
     }
@@ -319,222 +323,244 @@
       font-weight: 700;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--gold-soft);
     }
-    .emi { font-size: 27px; font-weight: 800; margin: 6px 0 11px; letter-spacing: -0.4px; }
-    .meter { height: 8px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); width: 20%; }
+    .emi {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 4px 0 10px;
+    }
+    .meter { height: 7px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
+    .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); width: 20%; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
-    .split div { background: rgba(255,255,255,0.09); border-radius: 11px; padding: 9px 11px; }
-    .split span { display: block; font-size: 10.5px; color: rgba(255,255,255,0.78); }
-    .split strong { font-size: 12.5px; font-weight: 700; }
+    .split div { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; }
+    .split span { display: block; font-size: 10px; color: var(--muted); }
+    .split strong { font-size: 12px; color: var(--gold-soft); }
 
     .office {
-      border: 1.5px solid var(--line);
-      border-radius: 13px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 13px;
-      background: #FCF9F8;
     }
     .office p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
 
     .inp {
       width: 100%;
-      border: 1.5px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 11px;
       padding: 11px 12px;
       font-family: inherit;
       font-size: 13px;
       color: var(--ink);
-      background: #FFF;
       margin-bottom: 8px;
     }
-    .inp:focus { outline: none; border-color: var(--burgundy); }
+    .inp::placeholder { color: #8D7B80; }
+    .inp:focus { outline: none; border-color: var(--gold); }
 
     .foot {
       text-align: center;
       padding: 16px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       background: var(--bg);
     }
-    .foot strong { color: var(--burgundy); }
+    .foot strong { color: var(--gold-soft); }
 
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .backdrop.open { display: flex; }
     .sheet {
-      width: 100%; max-width: 380px; background: #FFF; border-radius: 18px; padding: 18px;
+      width: 100%; max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 18px;
     }
-    .sheet h3 { font-size: 16px; color: var(--burgundy); margin-bottom: 6px; }
+    .sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--gold-soft); margin-bottom: 4px; }
     .sheet p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
     .sheet-box {
-      background: #FCF7F8; border: 1px solid var(--line); border-radius: 11px;
-      padding: 11px; font-size: 12px; line-height: 1.7; margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 12px;
     }
 
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: #191214; color: #FFF; padding: 9px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; display: none; z-index: 60;
+      background: var(--burgundy-bright);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 60;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="strip">Interactive Sample Card • Custom Branded For Your Agency</div>
+  <div class="app">
+    <div class="offer-bar">Quaid Day Offer • PKR 8,000 + Free QR Standee (Till Dec 25)</div>
 
     <header class="hero">
-      <div class="seal">CE</div>
+      <div class="seal">HK</div>
       <div class="badges">
         <span class="badge-gold">✓ Verified Real Estate Desk</span>
-        <span class="badge-sub">NOC / SBCA Verified</span>
+        <span class="badge-dark">NOC / SBCA Ready</span>
       </div>
       <h1>Crescent Estate &amp; Builders</h1>
       <p>DHA • Clifton • Bahria Town • Karachi</p>
     </header>
 
-    <main class="body-stack">
-      <section class="sec">
-        <div class="sec-head">
-          <span class="sec-title">Active Sales Desk</span>
-          <span class="sec-note" id="deskPhone">+92 313 2532407</span>
-        </div>
-        <div class="desk-grid">
-          <button type="button" class="desk-card active" onclick="setDesk(0, this)">
-            <strong>Bilal Siddiqui</strong>
-            <span>Senior Advisor • DHA/Clifton</span>
-          </button>
-          <button type="button" class="desk-card" onclick="setDesk(1, this)">
-            <strong>Sana Tariq</strong>
-            <span>Project Desk • Bahria/Gulshan</span>
-          </button>
-        </div>
-      </section>
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-title">Active Sales Desk</span>
+        <span class="sec-note" id="deskPhone">+92 313 2532407</span>
+      </div>
+      <div class="desk-grid">
+        <button type="button" class="desk-card active" onclick="setDesk(0, this)">
+          <strong>Bilal Siddiqui</strong>
+          <span>Senior Advisor • DHA/Clifton</span>
+        </button>
+        <button type="button" class="desk-card" onclick="setDesk(1, this)">
+          <strong>Sana Tariq</strong>
+          <span>Project Desk • Bahria/Gulshan</span>
+        </button>
+      </div>
+    </section>
 
-      <section class="sec">
-        <div class="cta-main">
-          <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! I would like details from your Digital Property Card.')">WhatsApp</button>
-          <a class="btn btn-burgundy" id="callBtn" href="tel:+923132532407">Call Now</a>
-        </div>
-        <div class="cta-sub">
-          <button type="button" class="btn btn-light" onclick="copyLink()">Copy Link</button>
-          <button type="button" class="btn btn-light" onclick="saveVcf()">Save Contact</button>
-          <button type="button" class="btn btn-light" onclick="openModal()">Brochure</button>
-        </div>
-      </section>
+    <section class="sec">
+      <div class="cta-main">
+        <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! I saw your HK Media Digital Property Card and need details.')">WhatsApp</button>
+        <a class="btn btn-burgundy" id="callBtn" href="tel:+923132532407">Call Now</a>
+      </div>
+      <div class="cta-sub">
+        <button type="button" class="btn btn-dark" onclick="copyLink()">Copy Link</button>
+        <button type="button" class="btn btn-dark" onclick="saveVcf()">Save vCard</button>
+        <button type="button" class="btn btn-dark" onclick="openModal()">Brochure</button>
+      </div>
+    </section>
 
-      <section class="sec">
-        <div class="sec-head">
-          <span class="sec-title">Featured Listings</span>
-          <span class="sec-note">Tap to calculate</span>
-        </div>
-        <div class="listings">
-          <button type="button" class="item active" onclick="pickItem(45000000, '3-Bed Sea-Facing Apartment (DHA Ph-8)', 'DHA Ph-8', this)">
-            <div class="item-top"><span class="item-title">3-Bed Sea-Facing Apartment</span><span class="tag">DHA Ph-8</span></div>
-            <div class="item-meta">2,400 Sq Ft • Ready / Easy Installments</div>
-            <div class="item-bot"><span class="price">PKR 4.50 Crore</span><span class="calc-link">Calculate →</span></div>
-          </button>
-          <button type="button" class="item" onclick="pickItem(18500000, '250 Sq Yds Residential Plot (Bahria Town)', 'Bahria Town', this)">
-            <div class="item-top"><span class="item-title">250 Sq Yds Residential Plot</span><span class="tag">Bahria Town</span></div>
-            <div class="item-meta">Prime Precinct • Possession Available</div>
-            <div class="item-bot"><span class="price">PKR 1.85 Crore</span><span class="calc-link">Calculate →</span></div>
-          </button>
-          <button type="button" class="item" onclick="pickItem(32000000, 'Commercial Corner Showroom (Gulshan)', 'Gulshan', this)">
-            <div class="item-top"><span class="item-title">Commercial Corner Showroom</span><span class="tag">Gulshan</span></div>
-            <div class="item-meta">Main Road Front • High Rental Yield</div>
-            <div class="item-bot"><span class="price">PKR 3.20 Crore</span><span class="calc-link">Calculate →</span></div>
-          </button>
-        </div>
-      </section>
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-title">Featured Listings</span>
+        <span class="sec-note">Tap to calculate</span>
+      </div>
+      <div class="listings">
+        <button type="button" class="item active" onclick="pickItem(45000000, '3-Bed Sea-Facing Apartment (DHA Ph-8)', 'DHA Ph-8', this)">
+          <div class="item-top"><span class="item-title">3-Bed Sea-Facing Apartment</span><span class="tag">DHA Ph-8</span></div>
+          <div class="item-meta">2,400 Sq Ft • Ready / Easy Installments</div>
+          <div class="item-bot"><span class="price">PKR 4.50 Crore</span><span class="calc-link">Calculate →</span></div>
+        </button>
+        <button type="button" class="item" onclick="pickItem(18500000, '250 Sq Yds Residential Plot (Bahria Town)', 'Bahria Town', this)">
+          <div class="item-top"><span class="item-title">250 Sq Yds Residential Plot</span><span class="tag">Bahria Town</span></div>
+          <div class="item-meta">Prime Precinct • Possession Available</div>
+          <div class="item-bot"><span class="price">PKR 1.85 Crore</span><span class="calc-link">Calculate →</span></div>
+        </button>
+        <button type="button" class="item" onclick="pickItem(32000000, 'Commercial Corner Showroom (Gulshan)', 'Gulshan', this)">
+          <div class="item-top"><span class="item-title">Commercial Corner Showroom</span><span class="tag">Gulshan</span></div>
+          <div class="item-meta">Main Road Front • High Rental Yield</div>
+          <div class="item-bot"><span class="price">PKR 3.20 Crore</span><span class="calc-link">Calculate →</span></div>
+        </button>
+      </div>
+    </section>
 
-      <section class="sec" id="calcSec">
-        <div class="sec-head">
-          <span class="sec-title">Smart Installment Calculator</span>
-          <span class="sec-note" id="calcArea">DHA Ph-8</span>
-        </div>
+    <section class="sec" id="calcSec">
+      <div class="sec-head">
+        <span class="sec-title">Smart Installment Calculator</span>
+        <span class="sec-note" id="calcArea">DHA Ph-8</span>
+      </div>
 
-        <div class="chips">
-          <button type="button" class="chip" onclick="setPrice(5000000, this)">50 Lakh</button>
-          <button type="button" class="chip" onclick="setPrice(10000000, this)">1 Cr</button>
-          <button type="button" class="chip" onclick="setPrice(20000000, this)">2 Cr</button>
-          <button type="button" class="chip active" onclick="setPrice(45000000, this)">4.5 Cr</button>
-        </div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setPrice(5000000, this)">50 Lakh</button>
+        <button type="button" class="chip" onclick="setPrice(10000000, this)">1 Cr</button>
+        <button type="button" class="chip" onclick="setPrice(20000000, this)">2 Cr</button>
+        <button type="button" class="chip active" onclick="setPrice(45000000, this)">4.5 Cr</button>
+      </div>
 
-        <div class="field">
-          <div class="field-top"><span>Property Price</span><span id="pLabel">PKR 45,000,000</span></div>
-          <input type="range" id="pRange" min="5000000" max="100000000" step="500000" value="45000000" oninput="runCalc()" />
-        </div>
+      <div class="field">
+        <div class="field-top"><span>Property Price</span><span id="pLabel">PKR 45,000,000</span></div>
+        <input type="range" id="pRange" min="5000000" max="100000000" step="500000" value="45000000" oninput="runCalc()" />
+      </div>
 
-        <div class="field">
-          <div class="field-top"><span>Down Payment</span><span id="dLabel">20%</span></div>
-          <input type="range" id="dRange" min="10" max="50" step="5" value="20" oninput="runCalc()" />
-        </div>
+      <div class="field">
+        <div class="field-top"><span>Down Payment</span><span id="dLabel">20%</span></div>
+        <input type="range" id="dRange" min="10" max="50" step="5" value="20" oninput="runCalc()" />
+      </div>
 
-        <div class="field-top"><span>Plan Duration</span><span id="mLabel">36 Months</span></div>
-        <div class="chips">
-          <button type="button" class="chip" onclick="setMonths(12, this)">12 mo</button>
-          <button type="button" class="chip" onclick="setMonths(24, this)">24 mo</button>
-          <button type="button" class="chip active" onclick="setMonths(36, this)">36 mo</button>
-          <button type="button" class="chip" onclick="setMonths(48, this)">48 mo</button>
-          <button type="button" class="chip" onclick="setMonths(60, this)">60 mo</button>
-        </div>
+      <div class="field-top"><span>Plan Duration</span><span id="mLabel">36 Months</span></div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setMonths(12, this)">12 mo</button>
+        <button type="button" class="chip" onclick="setMonths(24, this)">24 mo</button>
+        <button type="button" class="chip active" onclick="setMonths(36, this)">36 mo</button>
+        <button type="button" class="chip" onclick="setMonths(48, this)">48 mo</button>
+        <button type="button" class="chip" onclick="setMonths(60, this)">60 mo</button>
+      </div>
 
-        <div class="summary">
-          <small>Estimated Monthly Installment</small>
-          <div class="emi" id="emiOut">PKR 1,000,000</div>
-          <div class="meter"><i id="meterBar"></i></div>
-          <div class="split">
-            <div><span>● Down Payment</span><strong id="downOut">PKR 9,000,000</strong></div>
-            <div><span>● Balance</span><strong id="balOut">PKR 36,000,000</strong></div>
-          </div>
+      <div class="summary">
+        <small>Estimated Monthly Installment</small>
+        <div class="emi" id="emiOut">PKR 1,000,000</div>
+        <div class="meter"><i id="meterBar"></i></div>
+        <div class="split">
+          <div><span>● Down Payment</span><strong id="downOut">PKR 9,000,000</strong></div>
+          <div><span>● Balance</span><strong id="balOut">PKR 36,000,000</strong></div>
         </div>
+      </div>
 
-        <button type="button" class="btn btn-wa" style="width:100%;" onclick="bookVisit()">Book Private Site Visit on WhatsApp</button>
-      </section>
+      <button type="button" class="btn btn-wa" style="width:100%;" onclick="bookVisit()">Book Private Site Visit on WhatsApp</button>
+    </section>
 
-      <section class="sec">
-        <div class="sec-head">
-          <span class="sec-title">Office Pin &amp; Brochure</span>
-          <span class="sec-note">Clifton / DHA</span>
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-title">Office Pin &amp; Brochure</span>
+        <span class="sec-note">Clifton / DHA</span>
+      </div>
+      <div class="office">
+        <p>Block 4, Clifton Main Boulevard, Karachi • SBCA &amp; NOC documentation available on request.</p>
+        <div class="cta-main" style="margin-bottom:0;">
+          <a class="btn btn-gold-line" href="https://maps.google.com/?q=Clifton+Block+4+Karachi" target="_blank" rel="noopener">Open Maps</a>
+          <button type="button" class="btn btn-gold-line" onclick="openModal()">Preview Brochure</button>
         </div>
-        <div class="office">
-          <p>Block 4, Clifton Main Boulevard, Karachi • SBCA &amp; NOC documentation available on request.</p>
-          <div class="cta-main" style="margin-bottom:0;">
-            <a class="btn btn-outline" href="https://maps.google.com/?q=Clifton+Block+4+Karachi" target="_blank" rel="noopener">Open Google Maps</a>
-            <button type="button" class="btn btn-outline" onclick="openModal()">Preview Brochure</button>
-          </div>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="sec">
-        <div class="sec-head">
-          <span class="sec-title">Request Instant Callback</span>
-          <span class="sec-note">WhatsApp Desk</span>
-        </div>
-        <input class="inp" id="cbName" type="text" placeholder="Your Full Name" />
-        <input class="inp" id="cbPhone" type="tel" placeholder="Phone / WhatsApp (e.g. 0300-xxxxxxx)" />
-        <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="sendCallback()">Send Callback Request on WhatsApp</button>
-      </section>
-    </main>
+    <section class="sec">
+      <div class="sec-head">
+        <span class="sec-title">Request Instant Callback</span>
+        <span class="sec-note">WhatsApp Desk</span>
+      </div>
+      <input class="inp" id="cbName" type="text" placeholder="Your Full Name" />
+      <input class="inp" id="cbPhone" type="tel" placeholder="Phone / WhatsApp (e.g. 0300-xxxxxxx)" />
+      <button type="button" class="btn btn-burgundy" style="width:100%;" onclick="sendCallback()">Send Callback Request on WhatsApp</button>
+    </section>
 
-    <footer class="foot">Powered by <strong>HK Media</strong> • Digital Property Cards &amp; Lead Systems</footer>
+    <footer class="foot">Powered by <strong>HK Media</strong> • Karachi Digital Property Cards</footer>
   </div>
 
   <div class="backdrop" id="modal" onclick="if(event.target===this)closeModal()">
     <div class="sheet">
-      <h3>Project Brochure &amp; Floor Plans</h3>
-      <p>Crescent Estate &amp; Builders — Verified Karachi Inventory (2026):</p>
+      <h3>Project Brochure</h3>
+      <p>Verified Karachi Inventory &amp; Payment Plans:</p>
       <div class="sheet-box">
-        • <strong>DHA Ph-8:</strong> 3-Bed Sea-Facing (2,400 Sq Ft) — PKR 4.50 Cr<br>
+        • <strong>DHA Ph-8:</strong> 3-Bed Sea-Facing — PKR 4.50 Cr<br>
         • <strong>Bahria Town:</strong> 250 Sq Yds Plot — PKR 1.85 Cr<br>
-        • <strong>Gulshan:</strong> Commercial Corner Showroom — PKR 3.20 Cr
+        • <strong>Gulshan:</strong> Commercial Showroom — PKR 3.20 Cr
       </div>
       <div class="cta-main" style="margin-bottom:0;">
-        <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! Please send the PDF brochure & floor plans.')">Get PDF on WhatsApp</button>
-        <button type="button" class="btn btn-outline" onclick="closeModal()">Close</button>
+        <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! Please send the PDF brochure & floor plans.')">Get PDF</button>
+        <button type="button" class="btn btn-gold-line" onclick="closeModal()">Close</button>
       </div>
     </div>
   </div>
@@ -614,7 +640,7 @@
       a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard" }));
       a.download = "Crescent_Estate.vcf";
       a.click();
-      toast("Contact saved");
+      toast("vCard saved");
     }
 
     function openModal() { document.getElementById("modal").classList.add("open"); }
