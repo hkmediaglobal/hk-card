@@ -5,27 +5,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#150C0F" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>HK Media — Digital Property Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3B0713" />
+  <title>Crescent Estate &amp; Builders — HK Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #150C0F;
-      --surface: #150C0F;
-      --card: #1E1217;
-      --card-active: #2B151D;
-      --burgundy: #6A0F23;
-      --burgundy-bright: #8A1630;
+      --bg: #0A0607;
+      --surface: #140B0E;
+      --card: #1D1116;
+      --card-active: #2A141C;
+      --burgundy: #5A0B1C;
+      --burgundy-bright: #7A1228;
       --gold: #D4AF37;
       --gold-soft: #F3DF9A;
-      --ink: #F9F4F5;
-      --muted: #BEB0B4;
-      --line: rgba(212, 175, 55, 0.22);
+      --ink: #F8F3F4;
+      --muted: #B9A7AC;
+      --line: rgba(212, 175, 55, 0.24);
       --line-strong: rgba(212, 175, 55, 0.58);
       --wa: #18A957;
       --wa-dark: #128543;
@@ -34,21 +32,16 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      background: var(--surface);
+      width: 100%;
+      background: var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      overscroll-behavior-y: none;
       overflow-x: hidden;
-      margin: 0;
-      padding: 0;
     }
 
-    .app {
-      position: relative;
-      overflow-x: clip;
-      touch-action: pan-y;
+    .wrap {
       width: 100%;
       max-width: 430px;
       margin: 0 auto;
@@ -58,33 +51,29 @@
     }
 
     @media (min-width: 520px) {
-      body { padding: 20px 14px 44px; background: #0B0608; }
-      .app {
-        border-radius: 26px;
+      .wrap {
+        margin: 18px auto 36px;
+        border-radius: 24px;
         overflow: hidden;
         border: 1px solid var(--line-strong);
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       }
     }
 
     .offer-bar {
-      background: linear-gradient(90deg, #2B0912, #4E0E1E, #2B0912);
+      background: #3B0713;
       color: var(--gold-soft);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
       text-align: center;
-      padding: 10px 14px;
-      padding-top: calc(10px + env(safe-area-inset-top));
+      padding: 11px 14px;
       border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .hero {
-      background: radial-gradient(circle at 50% 0%, rgba(145, 24, 51, 0.72) 0%, rgba(106, 15, 35, 0.42) 52%, var(--surface) 100%);
+      background: linear-gradient(180deg, #5A0B1C 0%, #2C0710 68%, var(--surface) 100%);
       padding: 26px 20px 24px;
       text-align: center;
       border-bottom: 1px solid var(--line);
@@ -93,10 +82,10 @@
     .seal {
       width: 72px;
       height: 72px;
-      margin: 0 auto 13px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       border: 2px solid var(--gold);
-      background: rgba(106, 15, 35, 0.5);
+      background: rgba(0, 0, 0, 0.28);
       display: grid;
       place-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -116,7 +105,7 @@
     .badge-gold {
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.85px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: var(--gold-soft);
       background: rgba(212, 175, 55, 0.14);
@@ -131,7 +120,7 @@
       letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.32);
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 11px;
       border-radius: 999px;
@@ -141,18 +130,12 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 32px;
       font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.2px;
+      line-height: 1.08;
       color: #FFFFFF;
       margin-bottom: 6px;
     }
 
-    .hero p {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.25px;
-    }
+    .hero p { font-size: 12px; color: var(--muted); }
 
     .sec {
       padding: 16px;
@@ -171,23 +154,14 @@
     .sec-title {
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 1.15px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: var(--gold);
     }
 
-    .sec-note {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .sec-note { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-    .desk-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
+    .desk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .desk-card {
       text-align: left;
       background: var(--card);
@@ -198,27 +172,12 @@
       font-family: inherit;
       color: var(--ink);
     }
-
-    .desk-card.active {
-      border-color: var(--gold);
-      background: var(--card-active);
-    }
-
+    .desk-card.active { border-color: var(--gold); background: var(--card-active); }
     .desk-card strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
     .desk-card span { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; }
 
-    .cta-main {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 8px;
-    }
-
-    .cta-sub {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .cta-main { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
+    .cta-sub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
     .btn {
       border: none;
@@ -257,7 +216,7 @@
     .item-title { font-size: 13.5px; font-weight: 700; }
     .tag {
       font-size: 10px; font-weight: 700; color: var(--gold-soft);
-      background: rgba(106, 15, 35, 0.75); border: 1px solid var(--line);
+      background: rgba(90, 11, 28, 0.8); border: 1px solid var(--line);
       padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .item-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
@@ -279,12 +238,12 @@
     input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
     .summary {
-      background: linear-gradient(155deg, #4B0A19, #1D0A10);
+      background: linear-gradient(180deg, #470917 0%, #1B090F 100%);
       border: 1px solid var(--line-strong); border-radius: 16px;
       padding: 16px 14px; text-align: center; margin: 12px 0;
     }
-    .summary small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.95px; text-transform: uppercase; color: var(--gold-soft); }
-    .emi { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 33px; font-weight: 700; color: #FFFFFF; margin: 3px 0 10px; }
+    .summary small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; color: var(--gold-soft); }
+    .emi { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 700; color: #FFFFFF; margin: 3px 0 10px; }
     .meter { height: 7px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
     .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); width: 20%; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
@@ -303,20 +262,12 @@
     .inp::placeholder { color: #8F7E83; }
     .inp:focus { outline: none; border-color: var(--gold); }
 
-    .foot { text-align: center; padding: 16px; font-size: 11px; color: var(--muted); background: var(--surface); }
+    .foot { text-align: center; padding: 16px; font-size: 11px; color: var(--muted); background: var(--bg); }
     .foot strong { color: var(--gold-soft); }
 
     .backdrop {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      background: rgba(0, 0, 0, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .backdrop.open { display: flex; }
     .sheet {
@@ -326,22 +277,8 @@
     .sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--gold-soft); margin-bottom: 3px; }
     .sheet p { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
 
-    .brochure-rows {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 13px;
-    }
-    .b-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-    }
+    .brochure-rows { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 13px; }
+    .b-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 12px; }
     .b-row:last-child { border-bottom: none; }
     .b-name { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .b-price { color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
@@ -355,7 +292,7 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="wrap">
     <div class="offer-bar">Quaid Day Offer • PKR 8,000 + Free QR Standee</div>
 
     <header class="hero">
