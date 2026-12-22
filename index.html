@@ -6,25 +6,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0708" />
+  <meta name="theme-color" content="#150C0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HK Media — Digital Property Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0B0708;
-      --surface: #140D10;
-      --card: #1C1216;
-      --card-2: #24161C;
+      --bg: #150C0F;
+      --surface: #150C0F;
+      --card: #1E1217;
+      --card-active: #2B151D;
       --burgundy: #6A0F23;
-      --burgundy-bright: #8C1731;
+      --burgundy-bright: #8A1630;
       --gold: #D4AF37;
       --gold-soft: #F3DF9A;
-      --ink: #F8F3F4;
-      --muted: #B9A7AC;
+      --ink: #F9F4F5;
+      --muted: #BEB0B4;
       --line: rgba(212, 175, 55, 0.22);
-      --line-strong: rgba(212, 175, 55, 0.55);
+      --line-strong: rgba(212, 175, 55, 0.58);
       --wa: #18A957;
       --wa-dark: #128543;
     }
@@ -32,74 +34,75 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
     }
 
     .app {
+      position: relative;
+      overflow-x: clip;
+      touch-action: pan-y;
       width: 100%;
       max-width: 430px;
+      margin: 0 auto;
       background: var(--surface);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
       border-left: 1px solid var(--line);
       border-right: 1px solid var(--line);
     }
 
     @media (min-width: 520px) {
-      body { padding: 20px 14px 44px; }
+      body { padding: 20px 14px 44px; background: #0B0608; }
       .app {
-        min-height: auto;
         border-radius: 26px;
         overflow: hidden;
         border: 1px solid var(--line-strong);
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
       }
     }
 
     .offer-bar {
-      background: linear-gradient(90deg, #2A0911, #4A0D1C, #2A0911);
+      background: linear-gradient(90deg, #2B0912, #4E0E1E, #2B0912);
       color: var(--gold-soft);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.85px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       text-align: center;
       padding: 10px 14px;
+      padding-top: calc(10px + env(safe-area-inset-top));
       border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(140, 23, 49, 0.65) 0%, rgba(106, 15, 35, 0.35) 50%, rgba(20, 13, 16, 0.98) 100%);
-      padding: 28px 20px 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(145, 24, 51, 0.72) 0%, rgba(106, 15, 35, 0.42) 52%, var(--surface) 100%);
+      padding: 26px 20px 24px;
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
 
     .seal {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 14px;
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 13px;
       border-radius: 50%;
       border: 2px solid var(--gold);
-      background: rgba(106, 15, 35, 0.45);
+      background: rgba(106, 15, 35, 0.5);
       display: grid;
       place-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 28px;
       font-weight: 700;
       color: var(--gold-soft);
-      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.08);
     }
 
     .badges {
@@ -107,13 +110,13 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .badge-gold {
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.85px;
       text-transform: uppercase;
       color: var(--gold-soft);
       background: rgba(212, 175, 55, 0.14);
@@ -128,25 +131,27 @@
       letter-spacing: 0.7px;
       text-transform: uppercase;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px 11px;
       border-radius: 999px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 31px;
+      font-size: 32px;
       font-weight: 700;
-      line-height: 1.08;
+      line-height: 1.06;
+      letter-spacing: -0.2px;
       color: #FFFFFF;
       margin-bottom: 6px;
     }
 
     .hero p {
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
     }
 
     .sec {
@@ -166,15 +171,15 @@
     .sec-title {
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 1.1px;
+      letter-spacing: 1.15px;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     .sec-note {
       font-size: 11px;
-      color: var(--muted);
       font-weight: 600;
+      color: var(--muted);
     }
 
     .desk-grid {
@@ -196,7 +201,7 @@
 
     .desk-card.active {
       border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(106, 15, 35, 0.55), var(--card-2));
+      background: var(--card-active);
     }
 
     .desk-card strong { display: block; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
@@ -231,27 +236,9 @@
 
     .btn-wa { background: var(--wa); color: #FFFFFF; }
     .btn-wa:hover { background: var(--wa-dark); }
-    .btn-burgundy {
-      background: var(--burgundy);
-      color: #FFFFFF;
-      border: 1px solid var(--line-strong);
-    }
-    .btn-dark {
-      background: var(--card);
-      color: var(--gold-soft);
-      border: 1px solid var(--line);
-      font-size: 11.5px;
-      padding: 10px 6px;
-      border-radius: 11px;
-    }
-    .btn-gold-line {
-      background: transparent;
-      color: var(--gold-soft);
-      border: 1px solid var(--line-strong);
-      font-size: 12px;
-      padding: 10px;
-      border-radius: 11px;
-    }
+    .btn-burgundy { background: var(--burgundy); color: #FFFFFF; border: 1px solid var(--line-strong); }
+    .btn-dark { background: var(--card); color: var(--gold-soft); border: 1px solid var(--line); font-size: 11.5px; padding: 10px 6px; border-radius: 11px; }
+    .btn-gold-line { background: transparent; color: var(--gold-soft); border: 1px solid var(--line-strong); font-size: 12px; padding: 10px; border-radius: 11px; }
 
     .listings { display: flex; flex-direction: column; gap: 9px; }
     .item {
@@ -265,21 +252,13 @@
       font-family: inherit;
       color: var(--ink);
     }
-    .item.active {
-      border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(106, 15, 35, 0.45), var(--card-2));
-    }
-    .item-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .item.active { border-color: var(--gold); background: var(--card-active); }
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
     .item-title { font-size: 13.5px; font-weight: 700; }
     .tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      background: rgba(106, 15, 35, 0.7);
-      border: 1px solid var(--line);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 10px; font-weight: 700; color: var(--gold-soft);
+      background: rgba(106, 15, 35, 0.75); border: 1px solid var(--line);
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .item-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
     .item-bot { display: flex; justify-content: space-between; align-items: center; }
@@ -288,21 +267,11 @@
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .chip {
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 6px 11px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--card); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 6px 11px; font-family: inherit;
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-    .chip.active {
-      background: var(--burgundy);
-      color: var(--gold-soft);
-      border-color: var(--gold);
-    }
+    .chip.active { background: var(--burgundy); color: var(--gold-soft); border-color: var(--gold); }
 
     .field { margin-bottom: 12px; }
     .field-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
@@ -311,27 +280,11 @@
 
     .summary {
       background: linear-gradient(155deg, #4B0A19, #1D0A10);
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: center;
-      margin: 12px 0;
+      border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 16px 14px; text-align: center; margin: 12px 0;
     }
-    .summary small {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-    }
-    .emi {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin: 4px 0 10px;
-    }
+    .summary small { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.95px; text-transform: uppercase; color: var(--gold-soft); }
+    .emi { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 33px; font-weight: 700; color: #FFFFFF; margin: 3px 0 10px; }
     .meter { height: 7px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 11px; }
     .meter > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); width: 20%; }
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
@@ -339,80 +292,71 @@
     .split span { display: block; font-size: 10px; color: var(--muted); }
     .split strong { font-size: 12px; color: var(--gold-soft); }
 
-    .office {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px;
-    }
+    .office { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px; }
     .office p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
 
     .inp {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--ink);
-      margin-bottom: 8px;
+      width: 100%; background: var(--card); border: 1px solid var(--line);
+      border-radius: 11px; padding: 11px 12px; font-family: inherit;
+      font-size: 13px; color: var(--ink); margin-bottom: 8px;
     }
-    .inp::placeholder { color: #8D7B80; }
+    .inp::placeholder { color: #8F7E83; }
     .inp:focus { outline: none; border-color: var(--gold); }
 
-    .foot {
-      text-align: center;
-      padding: 16px;
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--bg);
-    }
+    .foot { text-align: center; padding: 16px; font-size: 11px; color: var(--muted); background: var(--surface); }
     .foot strong { color: var(--gold-soft); }
 
     .backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
     .backdrop.open { display: flex; }
     .sheet {
-      width: 100%; max-width: 380px;
-      background: var(--card);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 18px;
+      width: 100%; max-width: 390px; background: var(--card);
+      border: 1px solid var(--line-strong); border-radius: 18px; padding: 18px;
     }
-    .sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--gold-soft); margin-bottom: 4px; }
-    .sheet p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-    .sheet-box {
+    .sheet h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: var(--gold-soft); margin-bottom: 3px; }
+    .sheet p { font-size: 12px; color: var(--muted); margin-bottom: 11px; }
+
+    .brochure-rows {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
-      line-height: 1.75;
-      color: var(--ink);
-      margin-bottom: 12px;
+      overflow: hidden;
+      margin-bottom: 13px;
     }
+    .b-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .b-row:last-child { border-bottom: none; }
+    .b-name { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-price { color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
 
     .toast {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-      background: var(--burgundy-bright);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: none;
-      z-index: 60;
+      background: var(--burgundy-bright); color: #FFFFFF; border: 1px solid var(--gold);
+      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; display: none; z-index: 60;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="offer-bar">Quaid Day Offer • PKR 8,000 + Free QR Standee (Till Dec 25)</div>
+    <div class="offer-bar">Quaid Day Offer • PKR 8,000 + Free QR Standee</div>
 
     <header class="hero">
       <div class="seal">HK</div>
@@ -552,11 +496,11 @@
   <div class="backdrop" id="modal" onclick="if(event.target===this)closeModal()">
     <div class="sheet">
       <h3>Project Brochure</h3>
-      <p>Verified Karachi Inventory &amp; Payment Plans:</p>
-      <div class="sheet-box">
-        • <strong>DHA Ph-8:</strong> 3-Bed Sea-Facing — PKR 4.50 Cr<br>
-        • <strong>Bahria Town:</strong> 250 Sq Yds Plot — PKR 1.85 Cr<br>
-        • <strong>Gulshan:</strong> Commercial Showroom — PKR 3.20 Cr
+      <p>Verified Karachi Inventory &amp; Payment Plans</p>
+      <div class="brochure-rows">
+        <div class="b-row"><span class="b-name">DHA Ph-8 • 3-Bed Sea-Facing</span><span class="b-price">PKR 4.50 Cr</span></div>
+        <div class="b-row"><span class="b-name">Bahria Town • 250 Sq Yds Plot</span><span class="b-price">PKR 1.85 Cr</span></div>
+        <div class="b-row"><span class="b-name">Gulshan • Corner Showroom</span><span class="b-price">PKR 3.20 Cr</span></div>
       </div>
       <div class="cta-main" style="margin-bottom:0;">
         <button type="button" class="btn btn-wa" onclick="wa('Assalam-o-Alaikum! Please send the PDF brochure & floor plans.')">Get PDF</button>
